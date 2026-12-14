@@ -100,8 +100,11 @@ vinayaga-associates/
 │   ├── components.js
 │   ├── navigation.js
 │   ├── animations.js
+│   ├── config.js
 │   ├── forms.js
 │   └── main.js
+├── google-apps-script/
+│   └── EnquiryToSheet.gs
 └── includes/
     ├── header.html
     └── footer.html
@@ -138,17 +141,34 @@ Review `CONTENT-VERIFICATION.md` before indexing claims around licences, clients
 4. Submit `https://www.vajob.in/sitemap.xml` in Google Search Console.
 5. Test all 10 routes and the contact form messaging.
 
-## Backend integration requirements
+## Enquiry form → Google Sheets
 
-The contact form currently validates on the frontend only and shows a clear demo success state.
+Home page popup + Contact page form submit enquiries into this spreadsheet:
 
-To go live, connect it to one of:
+https://docs.google.com/spreadsheets/d/1qK6-G7vjysRT0lKL0aMAM6AYWOVnIjejH9qNlC9oUws/edit
 
-- PHP mail endpoint on cPanel
-- Form backend (Formspree, Basin, Getform, etc.)
-- Custom API that emails `infovajobs@gmail.com`
+Each month gets its own tab (example: `Dec 2025`) with columns:
 
-Update `js/forms.js` to `fetch()` your endpoint after validation succeeds.
+`SNo | Date | Name | Email | Phone | Country | Service | Message | Source`
+
+### One-time setup
+
+1. Open the spreadsheet → **Extensions → Apps Script**
+2. Paste the code from `google-apps-script/EnquiryToSheet.gs`
+3. **Deploy → New deployment → Web app**
+   - Execute as: **Me**
+   - Who has access: **Anyone**
+4. Copy the Web app URL into `js/config.js`:
+
+```js
+window.VA_CONFIG = {
+  GOOGLE_SCRIPT_URL: "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec"
+};
+```
+
+5. Submit a test enquiry from the home popup and confirm a new row appears under the current month tab.
+
+Until `GOOGLE_SCRIPT_URL` is set, forms still validate and show a clear “not connected” message.
 
 ## Content source notes
 

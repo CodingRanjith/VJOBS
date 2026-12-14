@@ -1,0 +1,30 @@
+Vinayaga Associates — Connect enquiry form to Google Sheets
+============================================================
+
+Spreadsheet:
+https://docs.google.com/spreadsheets/d/1qK6-G7vjysRT0lKL0aMAM6AYWOVnIjejH9qNlC9oUws/edit
+
+Steps:
+1. Open the spreadsheet while signed into the Google account that owns it.
+2. Menu: Extensions → Apps Script
+3. Replace any default code with the contents of EnquiryToSheet.gs
+4. Click Save
+5. Click Deploy → New deployment
+6. Select type: Web app
+7. Description: Enquiry form receiver
+8. Execute as: Me
+9. Who has access: Anyone
+10. Deploy → Authorize access if asked → Allow
+11. Copy the Web app URL (ends with /exec)
+12. Open vinayaga-associates/js/config.js and paste the URL:
+
+   window.VA_CONFIG = {
+     GOOGLE_SCRIPT_URL: "PASTE_URL_HERE"
+   };
+
+13. Open the website home page, submit a test enquiry.
+14. Confirm a tab named like "Dec 2025" appears with columns:
+    SNo | Date | Name | Email | Phone | Country | Service | Message | Source
+
+If you edit the Apps Script later, create a New deployment (or Manage deployments → Edit → New version)
+and update config.js if the URL changes.

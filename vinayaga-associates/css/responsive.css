@@ -150,6 +150,20 @@
   .map-embed {
     min-height: 280px;
   }
+
+  .enquiry-fab {
+    right: 0.85rem;
+    bottom: 0.85rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .enquiry-fab span {
+    display: none;
+  }
+
+  .enquiry-modal .modal-body {
+    padding: 1.15rem;
+  }
 }
 
 /* Prevent overflow across all breakpoints */

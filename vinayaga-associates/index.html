@@ -62,7 +62,7 @@
             <p class="lead hero-animate delay-2">Vinayaga Associates is a Chennai-based overseas manpower recruiting agency helping employers source unskilled, semi-skilled, skilled and professional talent for international placements.</p>
             <div class="hero-actions hero-animate delay-3">
               <a class="btn-va btn-va-primary" href="services.html">Explore Our Services</a>
-              <a class="btn-va btn-va-outline-light" href="contact.html">Contact Our Team</a>
+              <a class="btn-va btn-va-outline-light" href="#" data-open-enquiry>Send an Enquiry</a>
             </div>
             <div class="hero-meta hero-animate delay-3">
               <div class="hero-meta-item"><strong>2006</strong><span>Incorporated</span></div>
@@ -327,12 +327,92 @@
 
   <div data-include="footer"></div>
 
+  <!-- Home enquiry popup → Google Sheet (month-wise tabs) -->
+  <div class="modal fade enquiry-modal" id="enquiryModal" tabindex="-1" aria-labelledby="enquiryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content enquiry-modal-content">
+        <div class="modal-header enquiry-modal-header">
+          <div>
+            <p class="enquiry-modal-eyebrow mb-1">Vinayaga Associates</p>
+            <h2 class="modal-title h4 mb-0" id="enquiryModalLabel">Send an Enquiry</h2>
+            <p class="enquiry-modal-sub mb-0">Share your requirement — we will respond shortly.</p>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="enquiryPopupForm" class="form-va" data-source="Home Popup" novalidate>
+            <input type="hidden" name="source" value="Home Popup">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="popupFullName">Full Name *</label>
+                <input class="form-control" id="popupFullName" name="fullName" type="text" autocomplete="name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="popupEmail">Email *</label>
+                <input class="form-control" id="popupEmail" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="popupPhone">Phone Number *</label>
+                <input class="form-control" id="popupPhone" name="phone" type="tel" autocomplete="tel" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="popupCountry">Country of Interest *</label>
+                <select class="form-select" id="popupCountry" name="country" required>
+                  <option value="">Select a market</option>
+                  <option>Asia</option>
+                  <option>Middle East</option>
+                  <option>Africa</option>
+                  <option>Europe</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="popupService">Service Required *</label>
+                <select class="form-select" id="popupService" name="service" required>
+                  <option value="">Select a service</option>
+                  <option>Recruitment</option>
+                  <option>Visa Service</option>
+                  <option>Document Attestation</option>
+                  <option>Immigration (NON Clearance)</option>
+                  <option>Orientation</option>
+                  <option>Client Interview</option>
+                  <option>Air Ticketing</option>
+                  <option>Manpower</option>
+                  <option>Consultation</option>
+                  <option>FWCMS Medical</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="popupMessage">Message *</label>
+                <textarea class="form-control" id="popupMessage" name="message" required placeholder="Share role categories, destination market and timeline."></textarea>
+              </div>
+              <div class="col-12 d-flex flex-wrap gap-2 align-items-center">
+                <button class="btn-va btn-va-primary" type="submit">Submit Enquiry</button>
+                <button class="btn-va btn-va-secondary" type="button" data-bs-dismiss="modal">Close</button>
+              </div>
+              <div class="col-12">
+                <div class="form-feedback" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="enquiry-fab" data-open-enquiry aria-label="Open enquiry form">
+    <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
+    <span>Enquiry</span>
+  </button>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="js/config.js"></script>
   <script src="js/components.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/animations.js"></script>
+  <script src="js/forms.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
